@@ -232,7 +232,7 @@ data songs_train songs_test;
 run;
 
 /* Building the logistic regression model */
-proc logistic data=songs_train;
+proc logistic data=songs_train descending;
     model Top10 = loudness energy;
     /* You can include more variables in the MODEL statement if needed */
 run;
@@ -278,7 +278,7 @@ The lack of significance for "loudness" in this model doesn't mean it's not rele
 C.*/
 /* Applying the model to the test set and calculating accuracy */
 
-proc logistic data=songs_test;
+proc logistic data=songs_test descending;
     model Top10 = loudness energy;
     /* You can include more variables in the MODEL statement if needed */
     output out=TestPredicted predicted=p;
@@ -296,7 +296,7 @@ run;
 
 /*D.*/
 /* Applying the model to the test set and calculating predicted probabilities */
-proc logistic data=songs_test;
+proc logistic data=songs_test descending;
     model Top10 = loudness energy;
     output out=TestPredicted predicted=p;
 run;
